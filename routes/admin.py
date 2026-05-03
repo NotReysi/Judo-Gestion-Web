@@ -42,11 +42,18 @@ def vista_dashboard():
     ).scalars().all()
 
     return render_template("admin/dashboard.html", 
+<<<<<<< HEAD
                            tot_torneos=torneos_activos, 
                            tot_equipos=equipos_registrados, 
                            tot_partidos=partidos_programados, 
                            tot_anuncios=anuncios_activos,
                            movimientos_recientes=movimientos_recientes)
+=======
+                            tot_torneos=torneos_activos, 
+                            tot_equipos=equipos_registrados, 
+                            tot_partidos=partidos_programados, 
+                            tot_anuncios=anuncios_activos)
+>>>>>>> 691849b (Conectando base de datos con screens publicas)
 
 @admin_bp.get("/login")
 def login_admin():
