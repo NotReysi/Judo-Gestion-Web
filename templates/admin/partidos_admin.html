@@ -31,7 +31,11 @@
                 <tr>
                     <td>{{ '%03d' % partido.id }}</td>
                     <td>{{ partido.torneo.nombre }} - {{ partido.jornada }}</td>
+<<<<<<< HEAD
                     <td><strong>{{ partido.inscripcion_1.equipo.nombre }}</strong> vs <strong>{{ partido.inscripcion_2.equipo.nombre }}</strong></td>
+=======
+                    <td><strong>{{ partido.inscripcion_1.equipo.nombre }} vs {{ partido.inscripcion_2.equipo.nombre }}</strong></td>
+>>>>>>> 9e23eb4 (Correcciones de bugs por cambio en la estructura de la base de datos)
                     <td>{{ partido.fecha_hora.strftime('%d/%m/%Y - %H:%M') }}</td>
                     <td>{{ partido.cancha.nombre if partido.cancha else 'Por definir' }}</td>
                     <td>

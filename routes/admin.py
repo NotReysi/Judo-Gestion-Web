@@ -201,12 +201,30 @@ def crear_equipo():
 @admin_bp.route("/partidos/nuevo", methods=["GET", "POST"])
 def crear_partido():
     if request.method == "POST":
+<<<<<<< HEAD
         fecha_hora_obj = datetime.strptime(request.form.get("fecha_hora"), "%Y-%m-%dT%H:%M")
         nuevo_partido = Partido( 
             torneo_id=request.form.get("torneo_id"),
             inscripcion_1_id=request.form.get("inscripcion_1_id"),
             inscripcion_2_id=request.form.get("inscripcion_2_id"),
             cancha_id=request.form.get("cancha_id"),
+=======
+        torneo_id = request.form.get("torneo_id")
+        inscripcion_1_id = request.form.get("inscripcion_1_id")
+        inscripcion_2_id = request.form.get("inscripcion_2_id")
+        cancha_id = request.form.get("cancha_id")
+        fecha_hora_str = request.form.get("fecha_hora")
+        jornada = request.form.get("jornada")
+        
+        # Convertimos el texto del formulario a un objeto de Fecha y Hora de Python
+        fecha_hora_obj = datetime.strptime(fecha_hora_str, "%Y-%m-%dT%H:%M")
+
+        nuevo_partido = Partido( 
+            torneo_id=torneo_id,
+            inscripcion_1_id=inscripcion_1_id,
+            inscripcion_2_id=inscripcion_2_id,
+            cancha_id=cancha_id,
+>>>>>>> 9e23eb4 (Correcciones de bugs por cambio en la estructura de la base de datos)
             fecha_hora=fecha_hora_obj,
             jornada=request.form.get("jornada"),
             estado="Programado",
@@ -220,9 +238,20 @@ def crear_partido():
     torneos = db.session.execute(db.select(Torneo).where(Torneo.activo==True)).scalars().all()
     canchas = db.session.execute(db.select(Cancha)).scalars().all()
     inscripciones = db.session.execute(db.select(Inscripcion)).scalars().all()
+<<<<<<< HEAD
     arbitros = db.session.execute(db.select(Arbitro).where(Arbitro.estado=="Activo")).scalars().all()
     return render_template("admin/form_partido.html", torneos=torneos, inscripciones=inscripciones, canchas=canchas, arbitros=arbitros)
 
+=======
+
+    return render_template("admin/form_partido.html", torneos=torneos, equipos=equipos, canchas=canchas, inscripciones=inscripciones)
+
+
+
+# ==========================================
+# editar eliminar canchas
+# ==========================================
+>>>>>>> 9e23eb4 (Correcciones de bugs por cambio en la estructura de la base de datos)
 @admin_bp.route("/canchas/editar/<int:id>", methods=["GET", "POST"])
 def editar_cancha(id):
     cancha = db.session.get(Cancha, id)
@@ -322,6 +351,12 @@ def editar_partido(id):
     partido = db.session.get(Partido, id)
     if request.method == "POST":
         partido.torneo_id = request.form.get("torneo_id")
+<<<<<<< HEAD
+=======
+        partido.inscripcion_1_id = request.form.get("inscripcion_1_id")
+        partido.inscripcion_2_id = request.form.get("inscripcion_2_id")
+        # Si no seleccionan cancha, guardamos None
+>>>>>>> 9e23eb4 (Correcciones de bugs por cambio en la estructura de la base de datos)
         cancha_sel = request.form.get("cancha_id")
         partido.cancha_id = cancha_sel if cancha_sel else None
         partido.jornada = request.form.get("jornada")
@@ -334,7 +369,13 @@ def editar_partido(id):
 
     torneos = db.session.execute(db.select(Torneo).where(Torneo.activo==True)).scalars().all()
     canchas = db.session.execute(db.select(Cancha)).scalars().all()
+<<<<<<< HEAD
     return render_template("admin/editar_partido.html", partido=partido, torneos=torneos, canchas=canchas)
+=======
+    inscripciones = db.session.execute(db.select(Inscripcion)).scalars().all()
+
+    return render_template("admin/editar_partido.html", partido=partido, torneos=torneos, equipos=equipos, canchas=canchas, inscripciones=inscripciones)
+>>>>>>> 9e23eb4 (Correcciones de bugs por cambio en la estructura de la base de datos)
 
 @admin_bp.route("/partidos/eliminar/<int:id>")
 def eliminar_partido(id):
