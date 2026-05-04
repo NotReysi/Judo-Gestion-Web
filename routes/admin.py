@@ -48,12 +48,15 @@ def vista_dashboard():
                            tot_partidos=partidos_programados, 
                            tot_anuncios=anuncios_activos,
                            movimientos_recientes=movimientos_recientes)
+<<<<<<< HEAD
 =======
                             tot_torneos=torneos_activos, 
                             tot_equipos=equipos_registrados, 
                             tot_partidos=partidos_programados, 
                             tot_anuncios=anuncios_activos)
 >>>>>>> 691849b (Conectando base de datos con screens publicas)
+=======
+>>>>>>> bb9008f (pequeños errores en admin corregidos. Todas las screens de admin ya sirven)
 
 @admin_bp.get("/login")
 def login_admin():
@@ -239,12 +242,17 @@ def crear_partido():
     canchas = db.session.execute(db.select(Cancha)).scalars().all()
     inscripciones = db.session.execute(db.select(Inscripcion)).scalars().all()
 <<<<<<< HEAD
+<<<<<<< HEAD
     arbitros = db.session.execute(db.select(Arbitro).where(Arbitro.estado=="Activo")).scalars().all()
     return render_template("admin/form_partido.html", torneos=torneos, inscripciones=inscripciones, canchas=canchas, arbitros=arbitros)
 
 =======
 
     return render_template("admin/form_partido.html", torneos=torneos, equipos=equipos, canchas=canchas, inscripciones=inscripciones)
+=======
+
+    return render_template("admin/form_partido.html", torneos=torneos, canchas=canchas, inscripciones=inscripciones)
+>>>>>>> bb9008f (pequeños errores en admin corregidos. Todas las screens de admin ya sirven)
 
 
 
@@ -370,12 +378,18 @@ def editar_partido(id):
     torneos = db.session.execute(db.select(Torneo).where(Torneo.activo==True)).scalars().all()
     canchas = db.session.execute(db.select(Cancha)).scalars().all()
 <<<<<<< HEAD
+<<<<<<< HEAD
     return render_template("admin/editar_partido.html", partido=partido, torneos=torneos, canchas=canchas)
 =======
     inscripciones = db.session.execute(db.select(Inscripcion)).scalars().all()
 
     return render_template("admin/editar_partido.html", partido=partido, torneos=torneos, equipos=equipos, canchas=canchas, inscripciones=inscripciones)
 >>>>>>> 9e23eb4 (Correcciones de bugs por cambio en la estructura de la base de datos)
+=======
+    inscripciones = db.session.execute(db.select(Inscripcion)).scalars().all()
+
+    return render_template("admin/editar_partido.html", partido=partido, torneos=torneos, canchas=canchas, inscripciones=inscripciones)
+>>>>>>> bb9008f (pequeños errores en admin corregidos. Todas las screens de admin ya sirven)
 
 @admin_bp.route("/partidos/eliminar/<int:id>")
 def eliminar_partido(id):
