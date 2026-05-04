@@ -366,8 +366,12 @@ def editar_partido(id):
         partido.inscripcion_2_id = request.form.get("inscripcion_2_id")
 =======
         partido.inscripcion_1_id = request.form.get("inscripcion_1_id")
+<<<<<<< HEAD
         partido.vinscripcion_2_id = request.form.get("inscripcion_2_id")
 >>>>>>> de2de12 (Corrección de error que no se fusionó con el merge de la rama)
+=======
+        partido.inscripcion_2_id = request.form.get("inscripcion_2_id")
+>>>>>>> 134614b (Que menso, hice un error bien tontote)
         # Si no seleccionan cancha, guardamos None
 >>>>>>> 9e23eb4 (Correcciones de bugs por cambio en la estructura de la base de datos)
         cancha_sel = request.form.get("cancha_id")
