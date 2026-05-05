@@ -251,6 +251,7 @@ def crear_partido():
     inscripciones = db.session.execute(db.select(Inscripcion)).scalars().all()
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     arbitros = db.session.execute(db.select(Arbitro).where(Arbitro.estado=="Activo")).scalars().all()
     return render_template("admin/form_partido.html", torneos=torneos, inscripciones=inscripciones, canchas=canchas, arbitros=arbitros)
 
@@ -261,6 +262,11 @@ def crear_partido():
 
     return render_template("admin/form_partido.html", torneos=torneos, canchas=canchas, inscripciones=inscripciones)
 >>>>>>> bb9008f (pequeños errores en admin corregidos. Todas las screens de admin ya sirven)
+=======
+    arbitros = db.session.execute(db.select(Arbitro).where(Arbitro.estado == "Activo")).scalars().all()
+
+    return render_template("admin/form_partido.html", torneos=torneos, canchas=canchas, inscripciones=inscripciones, arbitros=arbitros)
+>>>>>>> 9b9107a (CAMBIOS MASIVOS parte 2)
 
 
 
