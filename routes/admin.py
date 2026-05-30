@@ -46,21 +46,11 @@ def vista_dashboard():
     ).scalars().all()
 
     return render_template("admin/dashboard.html", 
-<<<<<<< HEAD
                            tot_torneos=torneos_activos, 
                            tot_equipos=equipos_registrados, 
                            tot_partidos=partidos_programados, 
                            tot_anuncios=anuncios_activos,
                            movimientos_recientes=movimientos_recientes)
-<<<<<<< HEAD
-=======
-                            tot_torneos=torneos_activos, 
-                            tot_equipos=equipos_registrados, 
-                            tot_partidos=partidos_programados, 
-                            tot_anuncios=anuncios_activos)
->>>>>>> 691849b (Conectando base de datos con screens publicas)
-=======
->>>>>>> bb9008f (pequeños errores en admin corregidos. Todas las screens de admin ya sirven)
 
 @admin_bp.get("/login")
 def login_admin():
@@ -227,14 +217,6 @@ def crear_equipo():
 @admin_bp.route("/partidos/nuevo", methods=["GET", "POST"])
 def crear_partido():
     if request.method == "POST":
-<<<<<<< HEAD
-        fecha_hora_obj = datetime.strptime(request.form.get("fecha_hora"), "%Y-%m-%dT%H:%M")
-        nuevo_partido = Partido( 
-            torneo_id=request.form.get("torneo_id"),
-            inscripcion_1_id=request.form.get("inscripcion_1_id"),
-            inscripcion_2_id=request.form.get("inscripcion_2_id"),
-            cancha_id=request.form.get("cancha_id"),
-=======
         torneo_id = request.form.get("torneo_id")
         inscripcion_1_id = request.form.get("inscripcion_1_id")
         inscripcion_2_id = request.form.get("inscripcion_2_id")
@@ -255,7 +237,6 @@ def crear_partido():
             inscripcion_1_id=inscripcion_1_id,
             inscripcion_2_id=inscripcion_2_id,
             cancha_id=cancha_id,
->>>>>>> 9e23eb4 (Correcciones de bugs por cambio en la estructura de la base de datos)
             fecha_hora=fecha_hora_obj,
             jornada=request.form.get("jornada"),
             estado="Programado",
@@ -289,31 +270,15 @@ def crear_partido():
     torneos = db.session.execute(db.select(Torneo).where(Torneo.activo==True)).scalars().all()
     canchas = db.session.execute(db.select(Cancha)).scalars().all()
     inscripciones = db.session.execute(db.select(Inscripcion)).scalars().all()
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    arbitros = db.session.execute(db.select(Arbitro).where(Arbitro.estado=="Activo")).scalars().all()
-    return render_template("admin/form_partido.html", torneos=torneos, inscripciones=inscripciones, canchas=canchas, arbitros=arbitros)
-
-=======
-
-    return render_template("admin/form_partido.html", torneos=torneos, equipos=equipos, canchas=canchas, inscripciones=inscripciones)
-=======
-
-    return render_template("admin/form_partido.html", torneos=torneos, canchas=canchas, inscripciones=inscripciones)
->>>>>>> bb9008f (pequeños errores en admin corregidos. Todas las screens de admin ya sirven)
-=======
     arbitros = db.session.execute(db.select(Arbitro).where(Arbitro.estado == "Activo")).scalars().all()
 
     return render_template("admin/form_partido.html", torneos=torneos, canchas=canchas, inscripciones=inscripciones, arbitros=arbitros)
->>>>>>> 9b9107a (CAMBIOS MASIVOS parte 2)
 
 
 
 # ==========================================
 # editar eliminar canchas
 # ==========================================
->>>>>>> 9e23eb4 (Correcciones de bugs por cambio en la estructura de la base de datos)
 @admin_bp.route("/canchas/editar/<int:id>", methods=["GET", "POST"])
 def editar_cancha(id):
     cancha = db.session.get(Cancha, id)
@@ -421,29 +386,14 @@ def editar_partido(id):
     partido = db.session.get(Partido, id)
     if request.method == "POST":
         partido.torneo_id = request.form.get("torneo_id")
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
         partido.inscripcion_1_id = request.form.get("inscripcion_1_id")
         partido.inscripcion_2_id = request.form.get("inscripcion_2_id")
-<<<<<<< HEAD
-=======
-        partido.inscripcion_1_id = request.form.get("inscripcion_1_id")
-<<<<<<< HEAD
-        partido.vinscripcion_2_id = request.form.get("inscripcion_2_id")
->>>>>>> de2de12 (Corrección de error que no se fusionó con el merge de la rama)
-=======
-        partido.inscripcion_2_id = request.form.get("inscripcion_2_id")
->>>>>>> 134614b (Que menso, hice un error bien tontote)
-=======
 
         if partido.inscripcion_1_id == partido.inscripcion_2_id:
             flash("Error: Un equipo no puede jugar contra sí mismo.", "error")
             return redirect(url_for('admin.editar_partido', id=id))
         
->>>>>>> 577ca8b (Filtro para que no jueguen equipos contra si mismos)
         # Si no seleccionan cancha, guardamos None
->>>>>>> 9e23eb4 (Correcciones de bugs por cambio en la estructura de la base de datos)
         cancha_sel = request.form.get("cancha_id")
         partido.cancha_id = cancha_sel if cancha_sel else None
         partido.jornada = request.form.get("jornada")
@@ -456,19 +406,9 @@ def editar_partido(id):
 
     torneos = db.session.execute(db.select(Torneo).where(Torneo.activo==True)).scalars().all()
     canchas = db.session.execute(db.select(Cancha)).scalars().all()
-<<<<<<< HEAD
-<<<<<<< HEAD
-    return render_template("admin/editar_partido.html", partido=partido, torneos=torneos, canchas=canchas)
-=======
-    inscripciones = db.session.execute(db.select(Inscripcion)).scalars().all()
-
-    return render_template("admin/editar_partido.html", partido=partido, torneos=torneos, equipos=equipos, canchas=canchas, inscripciones=inscripciones)
->>>>>>> 9e23eb4 (Correcciones de bugs por cambio en la estructura de la base de datos)
-=======
     inscripciones = db.session.execute(db.select(Inscripcion)).scalars().all()
 
     return render_template("admin/editar_partido.html", partido=partido, torneos=torneos, canchas=canchas, inscripciones=inscripciones)
->>>>>>> bb9008f (pequeños errores en admin corregidos. Todas las screens de admin ya sirven)
 
 @admin_bp.route("/partidos/eliminar/<int:id>")
 def eliminar_partido(id):

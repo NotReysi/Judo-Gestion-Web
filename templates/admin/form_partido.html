@@ -27,30 +27,6 @@
        <form action="{{ url_for('admin.crear_partido') }}" method="POST" style="padding: 28px; display: grid; gap: 18px;" 
       onsubmit="if(this.inscripcion_1_id.value === this.inscripcion_2_id.value) { alert('¡Error! Un equipo no puede jugar contra sí mismo. Cambia al local o al visitante.'); return false; }">
 
-<<<<<<< HEAD
-        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
-            <div style="flex: 1;">
-                <label for="inscripcion_1_id">Equipo Local:</label>
-                <select id="inscripcion_1_id" name="inscripcion_1_id" required style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
-<<<<<<< HEAD
-                    
-=======
->>>>>>> 9e23eb4 (Correcciones de bugs por cambio en la estructura de la base de datos)
-                    {% for i in inscripciones %}
-                        <option value="{{ i.id }}">{{ i.equipo.nombre }} - {{ i.torneo.nombre }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div style="flex: 1;">
-                <label for="inscripcion_2_id">Equipo Visitante:</label>
-                <select id="inscripcion_2_id" name="inscripcion_2_id" required style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
-<<<<<<< HEAD
-                    
-=======
->>>>>>> 9e23eb4 (Correcciones de bugs por cambio en la estructura de la base de datos)
-                    {% for i in inscripciones %}
-                        <option value="{{ i.id }}">{{ i.equipo.nombre }} - {{ i.torneo.nombre }}</option>
-=======
             <div style="display: grid; gap: 6px;">
                 <label style="color: var(--navy); font-weight: 800;">Torneo</label>
                 <select name="torneo_id" required
@@ -90,7 +66,6 @@
                         style="min-height: 52px; border-radius: 16px; border: 1px solid #d9e1ee; padding: 0 16px; font-size: 1rem; color: var(--text); outline: none; width: 100%;">
                     {% for c in canchas %}
                         <option value="{{ c.id }}">{{ c.nombre }}</option>
->>>>>>> 9b9107a (CAMBIOS MASIVOS parte 2)
                     {% endfor %}
                 </select>
             </div>
